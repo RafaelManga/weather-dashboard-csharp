@@ -31,4 +31,3 @@ app.MapRazorPages();
 
 app.Run();
 
-

@@ -86,5 +86,3 @@ h2{font-size:1.25rem;margin:1.5rem 0 .75rem;color:var(--primary)}
 @media (max-width:640px){
   .current-card{grid-template-columns:1fr}
 }
-
-

@@ -15,7 +15,7 @@ Um painel de clima feito com ASP.NET Core (Razor Pages) que consome a API públi
 
 ## Como configurar a chave da API
 1. Crie uma conta no OpenWeatherMap e gere sua chave de API (API key).
-2. Defina a chave no appsettings.json:
+2. Defina a chave no `appsettings.json`:
 
 ```json
 {
@@ -28,18 +28,19 @@ Um painel de clima feito com ASP.NET Core (Razor Pages) que consome a API públi
 }
 ```
 
-Opcionalmente, você pode definir via variável de ambiente para evitar commitar a chave:
-- Nome: WeatherApi__ApiKey
-- Valor: SUA_CHAVE_AQUI
+**Importante:** Copie o arquivo `appsettings.example.json` para `appsettings.json` e substitua `SUA_CHAVE_AQUI` pela sua chave real.
 
-O ASP.NET Core sobrepõe valores de appsettings.json com variáveis de ambiente automaticamente.
+Opcionalmente, você pode definir via variável de ambiente para evitar commitar a chave:
+- Nome: `WeatherApi__ApiKey`
+- Valor: `SUA_CHAVE_AQUI`
+
+O ASP.NET Core sobrepõe valores de `appsettings.json` com variáveis de ambiente automaticamente.
 
 ## Como executar localmente
 1. Requisitos: .NET 8 SDK instalado.
 2. No terminal, na pasta do projeto:
 
 ```bash
-cd WeatherDashboard
 dotnet restore
 dotnet run
 ```
@@ -49,31 +50,31 @@ dotnet run
 ## Estrutura do projeto
 ```
 weather-dashboard-csharp/
-└─ WeatherDashboard/
-   ├─ Program.cs
-   ├─ appsettings.json
-   ├─ WeatherDashboard.csproj
-   ├─ Services/
-   │  └─ WeatherService.cs
-   ├─ Pages/
-   │  ├─ Index.cshtml
-   │  ├─ Index.cshtml.cs
-   │  ├─ _ViewImports.cshtml
-   │  ├─ _ViewStart.cshtml
-   │  └─ Shared/
-   │     └─ _Layout.cshtml
-   └─ wwwroot/
-      └─ css/
-         └─ site.css
+├── Program.cs
+├── WeatherDashboard.csproj
+├── appsettings.example.json
+├── Services/
+│   └── WeatherService.cs
+├── Pages/
+│   ├── Index.cshtml
+│   ├── Index.cshtml.cs
+│   ├── _ViewImports.cshtml
+│   ├── _ViewStart.cshtml
+│   └── Shared/
+│       └── _Layout.cshtml
+└── wwwroot/
+    └── css/
+        └── site.css
 ```
 
 ### Detalhes
-- Program.cs: configuração do ASP.NET Core e serviços (Razor Pages, HttpClient, WeatherService).
-- appsettings.json: configurações do OpenWeatherMap (URL base, chave, unidades e idioma).
-- Services/WeatherService.cs: chamadas HTTP para clima atual e previsão, com tratamento básico de erros.
-- Pages/Index.cshtml(.cs): página principal com formulário de busca e renderização dos dados.
-- Pages/Shared/_Layout.cshtml: layout base, inclui o CSS.
-- wwwroot/css/site.css: estilos do painel com tema escuro.
+- **Program.cs**: configuração do ASP.NET Core e serviços (Razor Pages, HttpClient, WeatherService).
+- **appsettings.json**: configurações do OpenWeatherMap (URL base, chave, unidades e idioma). ⚠️ Não commitar este arquivo!
+- **appsettings.example.json**: template de configuração sem a chave real.
+- **Services/WeatherService.cs**: faz chamadas HTTP para clima atual e previsão, processa as respostas.
+- **Pages/Index.cshtml(.cs)**: página principal com formulário de busca e renderização dos dados.
+- **Pages/Shared/_Layout.cshtml**: layout base, inclui o CSS.
+- **wwwroot/css/site.css**: estilos do painel com tema escuro.
 
 ## Observações
 - API: OpenWeatherMap (`https://openweathermap.org/api`).
