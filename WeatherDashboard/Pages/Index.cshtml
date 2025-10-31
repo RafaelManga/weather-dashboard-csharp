@@ -1,0 +1,66 @@
+@page
+@model WeatherDashboard.Pages.IndexModel
+@{
+    ViewData["Title"] = "Painel de Clima";
+}
+
+<div class="container">
+    <h1>🌤️ Painel de Clima</h1>
+
+    <form method="get" class="search-form">
+        <input type="text" name="City" placeholder="Digite a cidade (ex.: São Paulo)" value="@Model.City" />
+        <button type="submit">Buscar</button>
+    </form>
+
+    @if (Model.Current != null && Model.Current.Success)
+    {
+        <section class="current">
+            <h2>Agora em @Model.Current.City (@Model.Current.Country)</h2>
+            <div class="current-card">
+                <div class="temp">
+                    <img alt="@Model.Current.Description" src="https://openweathermap.org/img/wn/@Model.Current.Icon@@2x.png" />
+                    <div>
+                        <div class="value">@Model.Current.Temperature.ToString("0")°C</div>
+                        <div class="desc">@Model.Current.Description</div>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div><strong>Sensação:</strong> @Model.Current.FeelsLike.ToString("0")°C</div>
+                    <div><strong>Humidade:</strong> @Model.Current.Humidity %</div>
+                    <div><strong>Vento:</strong> @Model.Current.WindSpeed.ToString("0.0") m/s</div>
+                </div>
+            </div>
+        </section>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.City) && Model.Current != null && !Model.Current.Success)
+    {
+        <div class="error">@Model.Current.Error</div>
+    }
+
+    @if (Model.Forecast != null && Model.Forecast.Success && Model.Forecast.Days.Length > 0)
+    {
+        <section class="forecast">
+            <h2>Previsão de 5 dias</h2>
+            <div class="grid">
+                @foreach (var day in Model.Forecast.Days)
+                {
+                    <article class="day-card">
+                        <div class="date">@day.Date.ToString("ddd, dd/MM")</div>
+                        <img alt="@day.Description" src="https://openweathermap.org/img/wn/@day.Icon@@2x.png" />
+                        <div class="temps">
+                            <span class="max">@day.MaxTemp.ToString("0")°</span>
+                            <span class="min">@day.MinTemp.ToString("0")°</span>
+                        </div>
+                        <div class="desc">@day.Description</div>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.City) && Model.Forecast != null && !Model.Forecast.Success)
+    {
+        <div class="error">@Model.Forecast.Error</div>
+    }
+</div>
+
+

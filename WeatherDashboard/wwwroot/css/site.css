@@ -1,0 +1,90 @@
+:root{
+  --bg:#0f172a;
+  --card:#111827;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --primary:#38bdf8;
+  --accent:#22d3ee;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+  background:linear-gradient(180deg,#0b1220, #0f172a 30%, #0b1220 100%);
+  color:var(--text);
+}
+.main{padding:2rem}
+.container{max-width:1000px;margin:0 auto}
+
+h1{font-size:2rem;margin:0 0 1rem}
+h2{font-size:1.25rem;margin:1.5rem 0 .75rem;color:var(--primary)}
+
+.search-form{display:flex;gap:.5rem;margin-bottom:1rem}
+.search-form input{
+  flex:1;
+  padding:.75rem 1rem;
+  border-radius:.5rem;
+  border:1px solid #1f2937;
+  background:#0b1220;
+  color:var(--text)
+}
+.search-form button{
+  padding:.75rem 1rem;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#0b1220;
+  border:none;
+  border-radius:.5rem;
+  font-weight:600;
+  cursor:pointer
+}
+
+.current-card{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  background:rgba(17,24,39,.6);
+  border:1px solid #1f2937;
+  border-radius:1rem;
+  padding:1rem;
+  backdrop-filter: blur(6px);
+}
+.current-card .temp{display:flex;align-items:center;gap:.75rem}
+.current-card .temp img{width:72px;height:72px}
+.current-card .temp .value{font-size:2.25rem;font-weight:700}
+.current-card .temp .desc{color:var(--muted)}
+.current-card .metrics{display:grid;gap:.5rem;align-content:center}
+
+.forecast .grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:.75rem;
+}
+.day-card{
+  background:rgba(17,24,39,.6);
+  border:1px solid #1f2937;
+  border-radius:.75rem;
+  padding:1rem;
+  text-align:center;
+}
+.day-card .date{color:var(--muted);font-weight:600;margin-bottom:.25rem}
+.day-card img{width:64px;height:64px}
+.temps{display:flex;justify-content:center;gap:.5rem;margin:.25rem 0 .5rem}
+.temps .max{font-weight:700}
+.temps .min{color:var(--muted)}
+.desc{color:var(--muted)}
+
+.error{
+  margin-top:1rem;
+  background:#7f1d1d;
+  border:1px solid #b91c1c;
+  padding:.75rem 1rem;
+  border-radius:.5rem;
+}
+
+@media (max-width:640px){
+  .current-card{grid-template-columns:1fr}
+}
+
+
